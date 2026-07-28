@@ -1,0 +1,233 @@
+
+/* ===============================
+   MAIN CALENDAR WRAPPER
+================================ */
+.elegant-calencar {
+    background: #ffffff;
+    border-radius: 14px;
+    display: flex;
+    min-height: 420px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.30);
+}
+
+/* ===============================
+   LEFT PANEL
+================================ */
+.wrap-header {
+    width: 35%;
+    background: url('../uploads/blogs/17699463945019.jpg') center / cover no-repeat;
+    position: relative;
+    color: #fff;
+}
+
+/* Overlay */
+.wrap-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1;
+}
+
+/* 🔑 All content above overlay */
+.wrap-header>* {
+    position: relative;
+    z-index: 2;
+}
+
+
+.top-date {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    z-index: 2;
+}
+
+.left-month {
+    font-size: 14px;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}
+
+.head-day {
+    font-size: 72px;
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 5px;
+}
+
+/* TODAY BUTTON */
+#reset {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    border: 1px solid #ecad38;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+#reset:hover {
+    background: #ecad38;
+    color: #ffffff;
+}
+
+/* NOTE */
+.calendar-note {
+    position: absolute;
+    bottom: 60px;
+    left: 22px;
+    font-weight: 600;
+    font-size: 14px;
+    z-index: 2;
+}
+
+/* EDIT BUTTON */
+#editHoliday {
+    position: absolute;
+    bottom: 11px;
+    right: 10px;
+    background: #f1c40f;
+    padding: 8px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    color: #000;
+    font-weight: 600;
+    font-size: 13px;
+    transition: 0.3s;
+    z-index: 2;
+}
+
+#editHoliday:hover {
+    background: #d4ac0d;
+}
+
+/* ===============================
+   RIGHT PANEL
+================================ */
+.calendar-wrap {
+    width: 65%;
+    padding: 25px 30px;
+}
+
+.button-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calendar-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pre-button,
+.next-button {
+    cursor: pointer;
+    font-size: 18px;
+    color: #444;
+    transition: 0.2s;
+}
+
+.pre-button:hover,
+.next-button:hover {
+    color: #e84393;
+}
+
+/* ===============================
+   CALENDAR TABLE
+================================ */
+#calendar-body {
+    width: 100%;
+    text-align: center;
+    border-collapse: collapse;
+}
+
+#calendar-body th {
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #484848;
+}
+
+#calendar-body th:first-child,
+#calendar-body td.sunday {
+    color: rgb(196, 48, 48);
+    font-weight: 700;
+}
+
+#calendar-body td {
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s;
+}
+
+/* HOVER DAY */
+#calendar-body td:not(.disabled):hover {
+    background: rgb(174, 214, 207);
+}
+
+/* TODAY */
+#calendar-body td.today {
+    background: rgb(6, 112, 98);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* CUSTOM HOLIDAY */
+#calendar-body td[style*="red"] {
+    background: rgb(174, 214, 207);
+}
+
+/* DISABLED */
+#calendar-body td.disabled {
+    visibility: hidden;
+}
+
+/* ===============================
+   RESPONSIVE (MOBILE)
+================================ */
+@media (max-width: 768px) {
+
+    .elegant-calencar {
+        flex-direction: column;
+    }
+
+    .wrap-header,
+    .calendar-wrap {
+        width: 100%;
+    }
+
+    .head-day {
+        font-size: 60px;
+    }
+
+    .calendar-wrap {
+        padding: 20px;
+    }
+}
+
+/* HOLIDAY DAY */
+/* HOLIDAY DATE */
+#calendar-body td.holiday {
+    color: rgb(178, 53, 53);
+    font-weight: 700;
+    background: rgb(145, 200, 172);
+}
+
+/* TODAY + HOLIDAY (SAME AS CALENDAR THEME) */
+#calendar-body td.today.holiday {
+    background: rgb(100, 188, 167) !important;
+    color: #ffffff !important;
+}
+.card-header{
+    border-radius: 20px;
+    background-color:cadetblue;
+}

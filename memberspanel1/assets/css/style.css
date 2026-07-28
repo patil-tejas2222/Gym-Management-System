@@ -1,0 +1,135 @@
+/* 1. Black border/outline ko jad se khatam karo */
+.nav-pills .nav-link, 
+.nav-pills .nav-link:focus, 
+.nav-pills .nav-link:active,
+.btn-custom-tab:focus {
+    outline: none !important;
+    border: none !important;
+     border-radius: 50px !important;
+    box-shadow: none !important; /* Blue glow ya black border dono hat jayenge */
+}
+
+/* 2. Sirf wahi Glassy Hover Effect jo aapko chahiye */
+.nav-pills .nav-link.btn-custom-tab:hover {
+    background-color: rgba(94, 114, 228, 0.1) !important; /* Light glassy blue */
+    color: #5e72e4 !important;
+    border-radius: 50px !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+/* 3. Active tab ka gradient waisa hi rakha hai */
+.nav-pills .nav-link.btn-custom-tab.active {
+    background: linear-gradient(310deg, #5e72e4 0%, #825ee4 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 15px 0 rgba(94, 114, 228, 0.3) !important;
+}
+
+/* 4. Agar aapko border wala box chahiye toh ye add karein (Optional) */
+.nav-pills .nav-link.btn-custom-tab:hover {
+    border: 1px solid rgba(94, 114, 228, 0.2) !important;
+}
+
+/* 5. SLIDING MAGIC: Argon Theme ka moving tab */
+/* Argon Dashboard JS automatically ek '.moving-tab' div add karta hai. 
+   Hum use design kar rahe hain taaki wo smoothly slide ho. */
+.moving-tab {
+    position: absolute !important;
+    padding: 0px !important;
+    z-index: 2 !important;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    /* Smooth Sliding Speed */
+}
+
+.moving-tab .nav-link.active {
+    background: linear-gradient(310deg, #5e72e4 0%, #825ee4 100%) !important;
+    box-shadow: 0 4px 15px 0 rgba(94, 114, 228, 0.35) !important;
+    border-radius: 50px !important;
+    height: 100% !important;
+}
+
+/* 6. Gym Info Icons & Slider (Additional) */
+.info-icon {
+    width: 45px;
+    height: 45px;
+    background: rgba(94, 114, 228, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #5e72e4;
+    margin-right: 15px;
+    font-size: 1.2rem;
+}
+
+.gym-slider img {
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+/* Card ki body ka size constant rakhne ke liye */
+.card-body {
+    min-height: 650px; /* Aap apne content ke hisaab se ise adjust kar sakte hain */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Tab content ko puri jagah lene ke liye */
+.tab-content {
+    flex-grow: 1;
+}
+
+/* Map ka size adjust karein taaki wo card se bahar na bhaage ya height na badhaye */
+#pills-contact iframe {
+    height: 400px !important;
+    width: 100%;
+}
+
+/* Slider ki image ka size bhi fix rakhein */
+.gym-slider img {
+    height: 350px !important;
+    object-fit: cover;
+}
+/* 1. Card par smooth transition lagayein */
+.card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+/* 2. Tab Pane jab switch ho toh halka sa fade effect de */
+.tab-pane.fade {
+    transition: opacity 0.3s linear;
+}
+
+/* 3. Sabse Zaroori: Content ki wajah se card ko ek limit mein rakhein */
+.tab-content {
+    /* Isse har tab ka content ek barabar feel dega */
+    padding-bottom: 20px;
+}
+
+/* 4. Map (Location) ka size thoda kam karein taaki wo card ko bahut niche na khenche */
+#pills-contact iframe {
+    height: 350px !important; /* Pehle 450 tha, ise kam kar diya */
+    transition: all 0.4s ease;
+}
+
+/* 5. Gym Info wale section mein padding manage karein */
+#pills-profile .row {
+    min-height: 350px; /* Isse content chhota hone par bhi card ek limit tak rahega */
+    display: flex;
+    align-content: center;
+}
+/* Desktop ke liye height */
+    .gym-slider-img {
+        height: 300px;
+        object-fit: cover;
+        border-radius: 10px;
+    }
+
+    /* Mobile (Phone) ke liye height automatic adjust hogi */
+    @media (max-width: 768px) {
+        .gym-slider-img {
+            height: 200px; /* Mobile par 200px kaafi hai */
+        }
+    }
+    

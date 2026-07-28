@@ -1,0 +1,17 @@
+# Environment & Config files (sensitive data)
+config.php
+*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Error logs
+*.log
+error_log
+
+# Uploaded files (if any user uploads exist)
+uploads/
